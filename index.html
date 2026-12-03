@@ -102,6 +102,8 @@ function loadAds(){ db.collection("settings").doc("ads").get().then(function(doc
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredPrompt=e; });
 if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 auth.onAuthStateChanged(function(user){ if(user){ loadMyProfile(); loadPosts(); loadLives(); loadAds(); if(user.email===ADMIN_EMAIL) document.getElementById("adminTopBtn").style.display="inline-block"; if(document.getElementById("authPage").classList.contains("active")) showPage('homePage'); } else { showPage('authPage'); loadPosts(); loadAds(); } });
+</script>
+<script>
 let deferredPrompt;
 const installBtn = document.getElementById('installBtn');
 
@@ -122,7 +124,6 @@ if(installBtn){
     }
   });
 }
-
-</script>
+</script>  
 </body>
 </html>
