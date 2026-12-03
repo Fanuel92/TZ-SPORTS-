@@ -43,14 +43,38 @@ nav button{background:none;color:#fff;font-size:13px}
 </style>
 </head>
 <body>
-<header><b>TZ SPORTS</b><div><button id="adminTopBtn" onclick="showPage('adminPage');loadAdmin()">🛡️ Admin</button> <button onclick="showPage('livePage')">🔴 Live</button> <button onclick="showPage('profilePage')">Profile</button></div></header>
+<header><b>TZ SPORTS</b><div><button onclick="showPage('notifPage')" style="position:relative">🔔 <span id="notifBadge" style="display:none;background:red;color:white;border-radius:50%;padding:2px 6px;font-size:11px;position:absolute;top:-5px;right:-5px">0</span></button> <button id="adminTopBtn" onclick="showPage('adminPage');loadAdmin()">🛡️ Admin</button> <button onclick="showPage('livePage')">🔴 Live</button> <button onclick="showPage('profilePage')">Profile</button></div></header>
 <button id="installBtn"="installApp()">⬇️ Install App - Bonyeza Hapa</button>
 <div id="authPage" class="page active"><h2>Karibu TZ SPORTS</h2><div class="authBox"><h3>Ingia / Jisajili</h3><input type="text" id="authName" placeholder="Jina lako"><input type="email" id="authEmail" placeholder="Email yako" ><input type="password" id="authPass" placeholder="Password"><button class="btn-green" id="authBtn" style="width:100%" onclick="doAuth()">Ingia / Jisajili Kiotomatiki</button><p class="small">Bonyeza mara 1 tu, subiri. Kama una account inaingia, kama hauna inakujisajilia.</p><div id="authMsg"></div><div id="authOk"></div><p class="small" id="configWarn" style="color:#ffcc00"></p></div></div>
-<div id="homePage" class="page"><div id="ad1" class="ad">📣 ads loading</div><input type="text" id="searchInput" placeholder="🔍 Tafuta post..." oninput="renderPosts()"><div style="display:flex;gap:6px"><button class="btn-dark" onclick="filterCat('')">Zote</button><button class="btn-dark" onclick="filterCat('Michezo')">Michezo</button><button class="btn-dark" onclick="filterCat('Habari')">Habari</button><button class="btn-dark" onclick="filterCat('Burudani')">Burudani</button></div><div id="postsList">Inapakia...</div><div id="ad2" class="ad">📣 ads loading</div></div>
+<div id="homePage" class="page"><div id="ad1" class="ad">📣 ads loading</div>
+<!-- MPYA - Kitufe cha Simba vs Colombe -->
+<div style="background:#111;border-radius:12px;padding:12px;margin:10px 0;border:1px solid #333">
+<h3 style="margin:0 0 5px;text-align:center">🔥 CAF CHAMPIONS LEAGUE</h3>
+<p style="text-align:center;margin:5px 0">SIMBA SC vs COLOMBE</p>
+<p style="text-align:center;color:#aaa;font-size:12px;margin:5px 0">Jumapili Des 6 • Saa 1:00 Usiku • Yaounde</p>
+<button class="btn-red" style="width:100%" onclick="showPage('lineupPage')">👀 ONA KIKOSI CHA SIMBA vs COLOMBE →</button>
+</div>
+<input type="text" id="searchInput" placeholder="🔍 Tafuta post..." oninput="renderPosts()"><div style="display:flex;gap:6px"><button class="btn-dark" onclick="filterCat('')">Zote</button><button class="btn-dark" onclick="filterCat('Michezo')">Michezo</button><button class="btn-dark" onclick="filterCat('Habari')">Habari</button><button class="btn-dark" onclick="filterCat('Burudani')">Burudani</button></div><div id="postsList">Inapakia...</div><div id="ad2" class="ad">📣 ads loading</div></div>
 <div id="postPage" class="page"><h2>Tuma Post</h2><textarea id="postText" placeholder="Andika habari..."></textarea><select id="postCat"><option>Michezo</option><option>Habari</option><option>Burudani</option></select><label>Chagua Picha au Video:</label><input type="file" id="postFile" accept="image/*,video/*" onchange="previewPost(this)"><img id="previewImg" src=""><video id="previewVideo" controls></video><div id="progressBar"><div id="progressFill"></div></div><div id="errorBox"></div><p class="small" id="postStatus"></p><button class="btn-green" id="postBtn" onclick="createPost()">Tuma Post</button><button class="btn-dark" onclick="showPage('homePage')">Rudi Home</button><p class="small">Tip: Picha kubwa - piga Screenshot. Video - tuma fupi chini ya sekunde 30.</p></div>
 <div id="livePage" class="page"><h2>🔴 Live Video</h2><video id="liveVideo" autoplay playsinline controls></video><button class="btn-red" onclick="startLive()">▶️ Anza Live Yangu</button><button class="btn-dark" onclick="stopLive()">⏹️ Simamisha</button><input type="text" id="liveTitle" placeholder="Kichwa cha Live..."><h3>Live Zilizo Hai</h3><div id="liveList">Hakuna live sasa.</div><button class="btn-dark" onclick="showPage('homePage')">Rudi Home</button></div>
 <div id="profilePage" class="page"><div id="ad3" class="ad">📣 ads loading</div><h2>Profile Yangu</h2><img id="myAvatar" src=""><label>Badilisha Picha:</label><input type="file" id="avatarFile" accept="image/*"><input type="text" id="editName" placeholder="Jina lako"><p class="small" id="profileStatus"></p><button class="btn-green" id="profileBtn" onclick="saveProfile()">Hifadhi Profile</button><button class="btn-dark" onclick="logout()">Toka</button><button class="btn-dark" onclick="showPage('homePage')">Rudi Home</button></div>
-<div id="adminPage" class="page"><h2>🛡️ ADMIN CONTROL ROOM</h2><div class="stat"><b>Watumiaji:</b> <span id="statUsers">0</span> | <b>Posts:</b> <span id="statPosts">0</span> | <b>Live:</b> <span id="statLive">0</span></div><h3>📣 Weka Code za AdSense</h3><textarea id="adsenseCode" rows="4" placeholder="Bandika code ya AdSense hapa..."></textarea><button class="btn-yellow" onclick="saveAds()">💾 Hifadhi Matangazo</button><h3>👥 Watumiaji</h3><div id="usersList"></div><h3>📝 Posts - Futa</h3><div id="adminPosts"></div><button class="btn-dark" onclick="showPage('homePage')">Toka Admin</button></div>
+<div id="notifPage" class="page"><h2>🔔 Notifications</h2><p class="small">Habari mpya kutoka TZ SPORTS</p><div id="notifList">Hakuna notification mpya.</div><button class="btn-dark" onclick="markNotifRead();showPage('homePage')">Soma Zote & Rudi Home</button></div>
+<!-- MPYA - Ukurasa wa Kikosi Simba vs Colombe na picha zako 2 -->
+<div id="lineupPage" class="page">
+<h2 style="text-align:center">CAF CHAMPIONS LEAGUE</h2>
+<p style="text-align:center" class="small">Jumapili Des 6 • Saa 1:00 Usiku • Yaounde, Cameroon</p>
+<div class="post"><img src="images/colombe.jpg" alt="Colombe"><h2 style="text-align:center">COLOMBE SPORTIVE</h2><p style="text-align:center" class="small">Kocha: Richard Towa • Mfumo: 4-4-2</p><h3 style="color:#ffcc00">GOLIKIPA</h3><p>Edouard Sombang</p><h3 style="color:#ffcc00">MABEKI</h3><p>Casimis Fokou • Yvane Aloukou • Marius Essapa • Junior Fanga</p><h3 style="color:#ffcc00">VIUNGO</h3><p>Randy Ntuwe • Arthur Yene (Nahodha) • Jean Hughes Eyango • Akoh Anjeh</p><h3 style="color:#ffcc00">WASHAMBULIAJI</h3><p><b>⭐ Adam Musah - Hatari Sana!</b></p><p>Steve Lima Bayebahe</p></div>
+<h2 style="text-align:center;color:#ffcc00">VS</h2>
+<div class="post"><img src="images/simba.jpg" alt="Simba SC"><h2 style="text-align:center">SIMBA SC</h2><p style="text-align:center" class="small">Kocha: Steve Barker • Mfumo: 4-2-3-1</p><h3 style="color:#ffcc00">GOLIKIPA</h3><p>Djibrilla Kassali</p><h3 style="color:#ffcc00">MABEKI</h3><p>Shomari Kapombe • Rushine De Reuck • Wilson Nangu • Nickson Kibabage</p><h3 style="color:#ffcc00">VIUNGO</h3><p>Yusuph Kagoma • Anicet Oura</p><h3 style="color:#ffcc00">WASHAMBULIAJI</h3><p>Elie Mpanzu • Clatous Chama • Neo Maema</p><p><b>⭐ Libasse Gueye - Mshambuliaji wa Kati</b></p></div>
+<button class="btn-dark" style="width:100%" onclick="showPage('homePage')">← Rudi Home</button>
+</div>
+<div id="adminPage" class="page"><h2>🛡️ ADMIN CONTROL ROOM</h2><div class="stat"><b>Watumiaji:</b> <span id="statUsers">0</span> | <b>Posts:</b> <span id="statPosts">0</span> | <b>Live:</b> <span id="statLive">0</span></div>
+<h3>🔔 Tuma Notification kwa Watumiaji Wote</h3>
+<input type="text" id="notifTitle" placeholder="Kichwa - mfano: SIMBA KACHEZA LEO!">
+<textarea id="notifText" rows="3" placeholder="Andika ujumbe hapa... mfano: Simba vs Colombe leo saa 1 usiku. Usikose!"></textarea>
+<button class="btn-yellow" onclick="sendNotif()">📤 TUMA NOTIFICATION SASA</button>
+<p class="small" id="notifStatus"></p>
+<h3>📣 Weka Code za AdSense</h3><textarea id="adsenseCode" rows="4" placeholder="Bandika code ya AdSense hapa..."></textarea><button class="btn-yellow" onclick="saveAds()">💾 Hifadhi Matangazo</button><h3>👥 Watumiaji</h3><div id="usersList"></div><h3>📝 Posts - Futa</h3><div id="adminPosts"></div><button class="btn-dark" onclick="showPage('homePage')">Toka Admin</button></div>
 <nav><button onclick="goHome()">🏠 Home</button><button onclick="showPage('postPage')">+ Post</button><button onclick="showPage('livePage')">🔴 Live</button><button onclick="showPage('profilePage')">👤 Profile</button></nav>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
@@ -99,21 +123,46 @@ function blockUser(uid,block){ db.collection("users").doc(uid).set({blocked:bloc
 function deletePost(id){ if(!confirm("Futa post hii?")) return; db.collection("posts").doc(id).delete().then(function(){ loadAdmin(); }); }
 function deleteUserData(uid){ if(!confirm("Futa data za mtumiaji?")) return; db.collection("users").doc(uid).delete().then(function(){ loadAdmin(); }); }
 function saveAds(){ var code=document.getElementById("adsenseCode").value; db.collection("settings").doc("ads").set({code:code}).then(function(){ alert("Zimehifadhiwa!"); loadAds(); }); }
+function sendNotif(){
+  var t = document.getElementById("notifTitle").value.trim();
+  var m = document.getElementById("notifText").value.trim();
+  if(!t || !m){ alert("Weka kichwa na ujumbe!"); return; }
+  db.collection("notifications").add({title:t, message:m, createdAt:new Date(), from:"Admin"}).then(function(){
+    document.getElementById("notifStatus").textContent = "✅ Imetumwa kwa watumiaji wote!";
+    document.getElementById("notifTitle").value=""; document.getElementById("notifText").value="";
+  });
+}
+function loadNotifs(){
+  db.collection("notifications").orderBy("createdAt","desc").limit(20).onSnapshot(function(s){
+    var html=""; var count=0;
+    s.forEach(function(d){ var n=d.data(); count++;
+      var dateStr = n.createdAt && n.createdAt.toDate ? n.createdAt.toDate().toLocaleString('sw-TZ') : "";
+      html+='<div class="post"><b>🔔 '+n.title+'</b><p>'+n.message+'</p><span class="small">'+dateStr+'</span></div>';
+    });
+    document.getElementById("notifList").innerHTML = html || "Hakuna notification mpya.";
+    var seen = parseInt(localStorage.getItem("notifSeen")||"0");
+    var unread = count - seen;
+    var badge = document.getElementById("notifBadge");
+    if(unread > 0){ badge.style.display="inline-block"; badge.textContent = unread; }
+    else { badge.style.display="none"; }
+  });
+}
+function markNotifRead(){
+  db.collection("notifications").get().then(function(s){ localStorage.setItem("notifSeen", s.size); document.getElementById("notifBadge").style.display="none"; });
+}
 function loadAds(){ db.collection("settings").doc("ads").get().then(function(doc){ if(doc.exists && doc.data().code){ document.getElementById("ad1").innerHTML=doc.data().code; document.getElementById("ad2").innerHTML=doc.data().code; document.getElementById("ad3").innerHTML=doc.data().code; } }); }
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredPrompt=e; });
 if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
-auth.onAuthStateChanged(function(user){ if(user){ loadMyProfile(); loadPosts(); loadLives(); loadAds(); if(user.email===ADMIN_EMAIL) document.getElementById("adminTopBtn").style.display="inline-block"; if(document.getElementById("authPage").classList.contains("active")) showPage('homePage'); } else { showPage('authPage'); loadPosts(); loadAds(); } });
+auth.onAuthStateChanged(function(user){ if(user){ loadMyProfile(); loadPosts(); loadLives(); loadAds(); loadNotifs(); if(user.email===ADMIN_EMAIL) document.getElementById("adminTopBtn").style.display="inline-block"; if(document.getElementById("authPage").classList.contains("active")) showPage('homePage'); } else { showPage('authPage'); loadPosts(); loadAds(); loadNotifs(); } });
 </script>
 <script>
 let deferredPrompt;
 const installBtn = document.getElementById('installBtn');
-
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
   if(installBtn) installBtn.style.display = 'block';
 });
-
 if(installBtn){
   installBtn.addEventListener('click', async () => {
     if(deferredPrompt){
@@ -129,8 +178,6 @@ if(installBtn){
   <!-- WACHEZAJI BORA -->
 <div style="padding:15px;">
   <h2 style="color:#FFD700; text-align:center;">⭐ WACHEZAJI BORA 2026/27 ⭐</h2>
-
-  <!-- SIMBA -->
   <h3 style="color:#FF0000; background:white; padding:10px; border-radius:10px;">🔴 SIMBA SC</h3>
   <div style="background:#1a1a1a; color:white; padding:12px; border-radius:10px; margin-bottom:10px;">
     <p>⚡ <b>Libasse Guèye</b> - Winga | Assist 8</p>
@@ -139,8 +186,6 @@ if(installBtn){
     <p>🔥 <b>Elie Mpanzu</b> - Kiungo | Mabao 5</p>
     <p>🧤 <b>Kassali</b> - Kipa | Clean Sheet 5</p>
   </div>
-
-  <!-- YANGA -->
   <h3 style="color:#FFD700; background:black; padding:10px; border-radius:10px; border:1px solid #FFD700;">🟡 YANGA SC</h3>
   <div style="background:#1a1a1a; color:white; padding:12px; border-radius:10px;">
     <p>⭐ <b>Max Nzengeli</b> - Kiungo | Tuzo 6 za Mechi</p>
@@ -148,9 +193,8 @@ if(installBtn){
     <p>🎯 <b>Pacome Zouzoua</b> - Kiungo | MVP Nominee</p>
     <p>🧤 <b>Djigui Diarra</b> - Kipa | Clean Sheet 6</p>
     <p>🛡️ <b>Ibrahim Hamad</b> - Beki | MVP Nominee</p>
-    <p>🇹🇿 <b>Clement Mzize</b> - Mshambuliaji | Mzawa Bora</p>
+    <p>🇹🇿 <b>Clement Mzize</b> - Mzawa Bora</p>
   </div>
-
   <p style="text-align:center; color:#888; font-size:12px;">Chanzo: Ligi Kuu NBC 2026/27</p>
 </div>
 </body>
