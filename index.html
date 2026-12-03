@@ -100,9 +100,29 @@ function deleteUserData(uid){ if(!confirm("Futa data za mtumiaji?")) return; db.
 function saveAds(){ var code=document.getElementById("adsenseCode").value; db.collection("settings").doc("ads").set({code:code}).then(function(){ alert("Zimehifadhiwa!"); loadAds(); }); }
 function loadAds(){ db.collection("settings").doc("ads").get().then(function(doc){ if(doc.exists && doc.data().code){ document.getElementById("ad1").innerHTML=doc.data().code; document.getElementById("ad2").innerHTML=doc.data().code; document.getElementById("ad3").innerHTML=doc.data().code; } }); }
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredPrompt=e; });
-function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert("KUI-INSTALL:\n1. Bonyeza ⋮ juu kulia\n2. Chagua 'Add to Home Screen'\n3. Bonyeza 'Install'"); } }
 if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 auth.onAuthStateChanged(function(user){ if(user){ loadMyProfile(); loadPosts(); loadLives(); loadAds(); if(user.email===ADMIN_EMAIL) document.getElementById("adminTopBtn").style.display="inline-block"; if(document.getElementById("authPage").classList.contains("active")) showPage('homePage'); } else { showPage('authPage'); loadPosts(); loadAds(); } });
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if(installBtn) installBtn.style.display = 'block';
+});
+
+if(installBtn){
+  installBtn.addEventListener('click', async () => {
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      alert("App tayari imesha-install au tumia Chrome ya hivi karibuni. Jaribu kufuta Cache kwanza.");
+    }
+  });
+}
+
 </script>
 </body>
 </html>
