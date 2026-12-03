@@ -47,9 +47,10 @@ nav button{background:none;color:#fff;font-size:13px}
 <button id="installBtn"="installApp()">⬇️ Install App - Bonyeza Hapa</button>
 <div id="authPage" class="page active"><h2>Karibu TZ SPORTS</h2><div class="authBox"><h3>Ingia / Jisajili</h3><input type="text" id="authName" placeholder="Jina lako"><input type="email" id="authEmail" placeholder="Email yako" ><input type="password" id="authPass" placeholder="Password"><button class="btn-green" id="authBtn" style="width:100%" onclick="doAuth()">Ingia / Jisajili Kiotomatiki</button><p class="small">Bonyeza mara 1 tu, subiri. Kama una account inaingia, kama hauna inakujisajilia.</p><div id="authMsg"></div><div id="authOk"></div><p class="small" id="configWarn" style="color:#ffcc00"></p></div></div>
 <div id="homePage" class="page"><div id="ad1" class="ad">📣 ads loading</div>
-<!-- MPYA - Kitufe cha Simba vs Colombe -->
+<!-- PICHA MOJA TU - Home -->
 <div style="background:#111;border-radius:12px;padding:12px;margin:10px 0;border:1px solid #333">
-<h3 style="margin:0 0 5px;text-align:center">🔥 CAF CHAMPIONS LEAGUE</h3>
+<img src="simba-colombe.jpg" style="width:100%;border-radius:10px">
+<h3 style="margin:8px 0 5px;text-align:center">🔥 CAF CHAMPIONS LEAGUE</h3>
 <p style="text-align:center;margin:5px 0">SIMBA SC vs COLOMBE</p>
 <p style="text-align:center;color:#aaa;font-size:12px;margin:5px 0">Jumapili Des 6 • Saa 1:00 Usiku • Yaounde</p>
 <button class="btn-red" style="width:100%" onclick="showPage('lineupPage')">👀 ONA KIKOSI CHA SIMBA vs COLOMBE →</button>
@@ -59,13 +60,14 @@ nav button{background:none;color:#fff;font-size:13px}
 <div id="livePage" class="page"><h2>🔴 Live Video</h2><video id="liveVideo" autoplay playsinline controls></video><button class="btn-red" onclick="startLive()">▶️ Anza Live Yangu</button><button class="btn-dark" onclick="stopLive()">⏹️ Simamisha</button><input type="text" id="liveTitle" placeholder="Kichwa cha Live..."><h3>Live Zilizo Hai</h3><div id="liveList">Hakuna live sasa.</div><button class="btn-dark" onclick="showPage('homePage')">Rudi Home</button></div>
 <div id="profilePage" class="page"><div id="ad3" class="ad">📣 ads loading</div><h2>Profile Yangu</h2><img id="myAvatar" src=""><label>Badilisha Picha:</label><input type="file" id="avatarFile" accept="image/*"><input type="text" id="editName" placeholder="Jina lako"><p class="small" id="profileStatus"></p><button class="btn-green" id="profileBtn" onclick="saveProfile()">Hifadhi Profile</button><button class="btn-dark" onclick="logout()">Toka</button><button class="btn-dark" onclick="showPage('homePage')">Rudi Home</button></div>
 <div id="notifPage" class="page"><h2>🔔 Notifications</h2><p class="small">Habari mpya kutoka TZ SPORTS</p><div id="notifList">Hakuna notification mpya.</div><button class="btn-dark" onclick="markNotifRead();showPage('homePage')">Soma Zote & Rudi Home</button></div>
-<!-- MPYA - Ukurasa wa Kikosi Simba vs Colombe na picha zako 2 -->
+<!-- PICHA MOJA TU - Ukurasa wa Kikosi -->
 <div id="lineupPage" class="page">
 <h2 style="text-align:center">CAF CHAMPIONS LEAGUE</h2>
 <p style="text-align:center" class="small">Jumapili Des 6 • Saa 1:00 Usiku • Yaounde, Cameroon</p>
-<div class="post"><img src="images/colombe.jpg" alt="Colombe"><h2 style="text-align:center">COLOMBE SPORTIVE</h2><p style="text-align:center" class="small">Kocha: Richard Towa • Mfumo: 4-4-2</p><h3 style="color:#ffcc00">GOLIKIPA</h3><p>Edouard Sombang</p><h3 style="color:#ffcc00">MABEKI</h3><p>Casimis Fokou • Yvane Aloukou • Marius Essapa • Junior Fanga</p><h3 style="color:#ffcc00">VIUNGO</h3><p>Randy Ntuwe • Arthur Yene (Nahodha) • Jean Hughes Eyango • Akoh Anjeh</p><h3 style="color:#ffcc00">WASHAMBULIAJI</h3><p><b>⭐ Adam Musah - Hatari Sana!</b></p><p>Steve Lima Bayebahe</p></div>
+<img src="simba-colombe.jpg" style="width:100%;border-radius:12px">
+<div class="post"><h2 style="text-align:center">COLOMBE SPORTIVE</h2><p style="text-align:center" class="small">Kocha: Richard Towa • Mfumo: 4-4-2</p><h3 style="color:#ffcc00">GOLIKIPA</h3><p>Edouard Sombang</p><h3 style="color:#ffcc00">MABEKI</h3><p>Casimis Fokou • Yvane Aloukou • Marius Essapa • Junior Fanga</p><h3 style="color:#ffcc00">VIUNGO</h3><p>Randy Ntuwe • Arthur Yene (Nahodha) • Jean Hughes Eyango • Akoh Anjeh</p><h3 style="color:#ffcc00">WASHAMBULIAJI</h3><p><b>⭐ Adam Musah - Hatari Sana!</b></p><p>Steve Lima Bayebahe</p></div>
 <h2 style="text-align:center;color:#ffcc00">VS</h2>
-<div class="post"><img src="images/simba.jpg" alt="Simba SC"><h2 style="text-align:center">SIMBA SC</h2><p style="text-align:center" class="small">Kocha: Steve Barker • Mfumo: 4-2-3-1</p><h3 style="color:#ffcc00">GOLIKIPA</h3><p>Djibrilla Kassali</p><h3 style="color:#ffcc00">MABEKI</h3><p>Shomari Kapombe • Rushine De Reuck • Wilson Nangu • Nickson Kibabage</p><h3 style="color:#ffcc00">VIUNGO</h3><p>Yusuph Kagoma • Anicet Oura</p><h3 style="color:#ffcc00">WASHAMBULIAJI</h3><p>Elie Mpanzu • Clatous Chama • Neo Maema</p><p><b>⭐ Libasse Gueye - Mshambuliaji wa Kati</b></p></div>
+<div class="post"><h2 style="text-align:center">SIMBA SC</h2><p style="text-align:center" class="small">Kocha: Steve Barker • Mfumo: 4-2-3-1</p><h3 style="color:#ffcc00">GOLIKIPA</h3><p>Djibrilla Kassali</p><h3 style="color:#ffcc00">MABEKI</h3><p>Shomari Kapombe • Rushine De Reuck • Wilson Nangu • Nickson Kibabage</p><h3 style="color:#ffcc00">VIUNGO</h3><p>Yusuph Kagoma • Anicet Oura</p><h3 style="color:#ffcc00">WASHAMBULIAJI</h3><p>Elie Mpanzu • Clatous Chama • Neo Maema</p><p><b>⭐ Libasse Gueye - Mshambuliaji wa Kati</b></p></div>
 <button class="btn-dark" style="width:100%" onclick="showPage('homePage')">← Rudi Home</button>
 </div>
 <div id="adminPage" class="page"><h2>🛡️ ADMIN CONTROL ROOM</h2><div class="stat"><b>Watumiaji:</b> <span id="statUsers">0</span> | <b>Posts:</b> <span id="statPosts">0</span> | <b>Live:</b> <span id="statLive">0</span></div>
