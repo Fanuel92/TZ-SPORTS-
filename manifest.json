@@ -1,14 +1,14 @@
 {
   "name": "TZ SPORTS",
   "short_name": "TZ SPORTS",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "https://fanuel92.github.io/TZ-SPORTS-/index.html",
+  "scope": "https://fanuel92.github.io/TZ-SPORTS-/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#006400",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "https://fanuel92.github.io/TZ-SPORTS-/icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
