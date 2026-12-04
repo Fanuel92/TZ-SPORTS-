@@ -1,14 +1,14 @@
 {
   "name": "TZ SPORTS",
   "short_name": "TZ SPORTS",
-  "start_url": "/TZ-SPORTS-/",
-  "scope": "/TZ-SPORTS-/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#006400",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
