@@ -332,5 +332,29 @@ if(installBtn){
   setInterval(ytSoma, 10000);
 })();
 </script> 
+  <!-- COMMENT -->
+<div style="background:#111; padding:12px; border-radius:12px; margin-top:10px;">
+<h3 style="color:#fff;">💬 Comment za Live</h3>
+<input id="cName" placeholder="Jina lako..." style="width:100%; padding:10px; margin-bottom:8px; border-radius:8px;">
+<input id="cText" placeholder="Andika comment..." style="width:100%; padding:10px; margin-bottom:8px; border-radius:8px;">
+<button onclick="tumaComment()" style="width:100%; background:#00A651; color:white; padding:10px; border:none; border-radius:8px; font-weight:bold;">TUMA COMMENT</button>
+<div id="commentList" style="margin-top:12px; color:white;">Inapakia...</div>
+</div>
+<script>
+const COMMENT_BIN = "87f575fc5d1fe8d81f11";
+const COMMENT_URL = "https://api.npoint.io/" + COMMENT_BIN;
+async function somaComment(){
+try{let r=await fetch(COMMENT_URL);let d=await r.json();if(!d||d===null)d=[];if(!Array.isArray(d))d=[];
+let h="";d.slice().reverse().forEach(c=>{h+=`<div style="background:#222;padding:8px;border-radius:8px;margin-bottom:6px;"><b style="color:#FFD700;">${c.name}</b><br><span style="color:white;">${c.text}</span></div>`});
+document.getElementById("commentList").innerHTML=h||"<p>Hakuna comment bado.</p>";}catch(e){}
+}
+async function tumaComment(){
+let n=document.getElementById("cName").value.trim()||"Mgeni";let t=document.getElementById("cText").value.trim();if(!t)return alert("Andika comment kwanza");
+let r=await fetch(COMMENT_URL);let d=await r.json();if(!d||d===null)d=[];if(!Array.isArray(d))d=[];
+d.push({name:n,text:t,time:""});await fetch(COMMENT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+document.getElementById("cText").value="";somaComment();alert("Imetumwa!");
+}
+somaComment();setInterval(somaComment,5000);
+</script>
 </body>
 </html>
