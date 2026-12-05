@@ -304,6 +304,52 @@ if(installBtn){
   ytOnyesha(); 
 })(); 
   </script>
-    
+    <script>
+// YT-LIVE - SCRIPT YA PEKEE
+(function(){
+  function ytPataId(link){
+    if(!link) return "";
+    var m = link.match(/(?:youtube\.com\/.*v=|youtu\.be\/|youtube\.com\/live\/|youtube\.com\/embed\/)([^?&\/]+)/);
+    return m ? m[1] : "";
+  }
+  function ytOnyesha(){
+    var id = localStorage.getItem('tz_yt_id');
+    var title = localStorage.getItem('tz_yt_title');
+    var sec = document.getElementById('ytLiveSection');
+    var player = document.getElementById('ytLivePlayer');
+    var t = document.getElementById('ytLiveTitle');
+    if(id && sec && player){
+      sec.style.display = "block";
+      player.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+      if(t) t.textContent = title || "Mechi Live";
+    } else if(sec){
+      sec.style.display = "none";
+    }
+  }
+  var btnAnza = document.getElementById('ytBtnAnza');
+  var btnZima = document.getElementById('ytBtnZima');
+  if(btnAnza){
+    btnAnza.addEventListener('click', function(){
+      var link = document.getElementById('ytLinkInput').value;
+      var title = document.getElementById('ytTitleInput').value || "Mechi Live";
+      var id = ytPataId(link);
+      if(!id){ alert("Link sio sahihi!"); return; }
+      localStorage.setItem('tz_yt_id', id);
+      localStorage.setItem('tz_yt_title', title);
+      ytOnyesha();
+      alert("YT-LIVE IMEWEKWA! Nenda Home uone.");
+    });
+  }
+  if(btnZima){
+    btnZima.addEventListener('click', function(){
+      localStorage.removeItem('tz_yt_id');
+      localStorage.removeItem('tz_yt_title');
+      ytOnyesha();
+      alert("YT-LIVE IMEZIMWA");
+    });
+  }
+  ytOnyesha();
+})();
+</script>
 </body>
 </html>
