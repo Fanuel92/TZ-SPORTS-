@@ -76,6 +76,16 @@ nav button{background:none;color:#fff;font-size:13px}
 <button class="btn-dark" style="width:100%" onclick="showPage('homePage')">← Rudi Home</button>
 </div>
 <div id="adminPage" class="page"><h2>🛡️ ADMIN CONTROL ROOM</h2><div class="stat"><b>Watumiaji:</b> <span id="statUsers">0</span> | <b>Posts:</b> <span id="statPosts">0</span> | <b>Live:</b> <span id="statLive">0</span></div>
+  <!-- TAKWIMU MPYA - USIFUTE YA ZAMANI -->
+<div id="takwimuBox" style="background:#1a1a1a;border:2px solid #FFD700;border-radius:12px;padding:12px;margin:10px 0;text-align:center;">
+  <div style="color:#FFD700;font-weight:bold;font-size:16px;">📊 TAKWIMU ZA WAGENI</div>
+  <div style="color:white;margin-top:8px;font-size:14px;">
+    Wageni Leo: <b id="wageniLeo" style="color:#FFD700;">0</b> | 
+    Jumla: <b id="wageniJumla" style="color:#FFD700;">0</b> | 
+    Wako Ndani: <b id="wageniLive" style="color:#00ff00;">1</b>
+  </div>
+  <div style="color:#aaa;font-size:11px;margin-top:5px;">Inahesabu kila mtu akifungua TZ SPORTS</div>
+</div>
 <h3>🔔 Tuma Notification kwa Watumiaji Wote</h3>
 <input type="text" id="notifTitle" placeholder="Kichwa - mfano: SIMBA KACHEZA LEO!">
 <textarea id="notifText" rows="3" placeholder="Andika ujumbe hapa... mfano: Simba vs Colombe leo saa 1 usiku. Usikose!"></textarea>
@@ -205,11 +215,5 @@ if(installBtn){
   <p style="text-align:center; color:#888; font-size:12px;">Chanzo: Ligi Kuu NBC 2026/27</p>
 </div>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXX');
-</script>
 </body>
 </html>
