@@ -277,27 +277,34 @@ if(installBtn){
   }
   
   </script>
-    <script>
-// YT-LIVE - SCRIPT YA PEKEE
+   <script>
+// YT-LIVE - KWA WATU WOTE
 (function(){
+  var NPOINT = "https://api.npoint.io/c4f67d9c1bc89647b13a";
   function ytPataId(link){
     if(!link) return "";
     var m = link.match(/(?:youtube\.com\/.*v=|youtu\.be\/|youtube\.com\/live\/|youtube\.com\/embed\/)([^?&\/]+)/);
     return m ? m[1] : "";
   }
-  function ytOnyesha(){
-    var id = localStorage.getItem('tz_yt_id');
-    var title = localStorage.getItem('tz_yt_title');
+  function ytOnyeshaData(id, title){
     var sec = document.getElementById('ytLiveSection');
     var player = document.getElementById('ytLivePlayer');
     var t = document.getElementById('ytLiveTitle');
     if(id && sec && player){
       sec.style.display = "block";
-      player.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+      if(player.src.indexOf(id) === -1){
+        player.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+      }
       if(t) t.textContent = title || "Mechi Live";
     } else if(sec){
       sec.style.display = "none";
+      if(player) player.src = "";
     }
+  }
+  function ytSoma(){
+    fetch(NPOINT).then(function(r){ return r.json(); }).then(function(d){
+      ytOnyeshaData(d.id, d.title);
+    }).catch(function(){});
   }
   var btnAnza = document.getElementById('ytBtnAnza');
   var btnZima = document.getElementById('ytBtnZima');
@@ -307,21 +314,23 @@ if(installBtn){
       var title = document.getElementById('ytTitleInput').value || "Mechi Live";
       var id = ytPataId(link);
       if(!id){ alert("Link sio sahihi!"); return; }
-       localStorage.setItem('tz_yt_title', title);
-      ytOnyesha();
-      alert("YT-LIVE IMEWEKWA! Nenda Home uone.");
+      fetch(NPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id:id, title:title})}).then(function(){
+        ytOnyeshaData(id, title);
+        alert("YT-LIVE IMEWEKWA KWA WATU WOTE!");
+      });
     });
   }
   if(btnZima){
     btnZima.addEventListener('click', function(){
-      localStorage.removeItem('tz_yt_id');
-      localStorage.removeItem('tz_yt_title');
-      ytOnyesha();
-      alert("YT-LIVE IMEZIMWA");
+      fetch(NPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id:"", title:""})}).then(function(){
+        ytOnyeshaData("", "");
+        alert("YT-LIVE IMEZIMWA KWA WATU WOTE");
+      });
     });
   }
-  ytOnyesha();
+  ytSoma();
+  setInterval(ytSoma, 10000);
 })();
-</script>
+</script> 
 </body>
 </html>
