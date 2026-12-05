@@ -256,6 +256,45 @@ if(installBtn){
     if(elJumla) elJumla.textContent = jumla;
   }catch(e){}
 })();
+    // LIVE YA YOUTUBE
+function pataVideoId(link){
+  if(!link) return "";
+  var m = link.match(/(?:youtube\.com\/.*v=|youtu\.be\/|youtube\.com\/live\/|youtube\.com\/embed\/)([^?&\/]+)/);
+  return m ? m[1] : "";
+}
+function wekaLive(){
+  var link = document.getElementById('youtubeLinkInput').value;
+  var title = document.getElementById('youtubeTitleInput').value || "LIVE";
+  var id = pataVideoId(link);
+  if(!id){ alert("Link sio sahihi! Bandika link ya YouTube"); return; }
+  localStorage.setItem('tz_live_id', id);
+  localStorage.setItem('tz_live_title', title);
+  onyeshaLive();
+  alert("LIVE imewekwa! Watumiaji wote wataiona sasa.");
+}
+function futaLive(){
+  localStorage.removeItem('tz_live_id');
+  localStorage.removeItem('tz_live_title');
+  onyeshaLive();
+  alert("LIVE imezimwa");
+}
+function onyeshaLive(){
+  var id = localStorage.getItem('tz_live_id');
+  var title = localStorage.getItem('tz_live_title');
+  var sec = document.getElementById('liveSection');
+  var player = document.getElementById('youtubeLivePlayer');
+  var t = document.getElementById('liveTitle');
+  if(id && sec && player){
+    sec.style.display = "block";
+    player.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+    if(t) t.textContent = title;
+  } else if(sec){
+    sec.style.display = "none";
+  }
+}
+// Onyesha Live kila ukifungua App
+document.addEventListener('DOMContentLoaded', onyeshaLive);
+onyeshaLive();
   </script>
 </body>
 </html>
