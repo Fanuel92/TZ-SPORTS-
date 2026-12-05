@@ -214,6 +214,31 @@ if(installBtn){
   </div>
   <p style="text-align:center; color:#888; font-size:12px;">Chanzo: Ligi Kuu NBC 2026/27</p>
 </div>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX">
+    // TAKWIMU ZA WAGENI - HAIHARIbu CODE YA ZAMANI
+(function(){
+  try{
+    var leo = new Date().toDateString();
+    var tareheIliyohifadhiwa = localStorage.getItem('tz_tarehe');
+    var jumla = parseInt(localStorage.getItem('tz_jumla') || '0');
+    var leoCount = parseInt(localStorage.getItem('tz_leo') || '0');
+    if(tareheIliyohifadhiwa !== leo){
+      leoCount = 0;
+      localStorage.setItem('tz_tarehe', leo);
+    }
+    // Hesabu mara 1 kwa kila kufungua App
+    if(!sessionStorage.getItem('tz_amehesabiwa')){
+      leoCount++; jumla++;
+      localStorage.setItem('tz_leo', leoCount);
+      localStorage.setItem('tz_jumla', jumla);
+      sessionStorage.setItem('tz_amehesabiwa','1');
+    }
+    var elLeo = document.getElementById('wageniLeo');
+    var elJumla = document.getElementById('wageniJumla');
+    if(elLeo) elLeo.textContent = leoCount;
+    if(elJumla) elJumla.textContent = jumla;
+  }catch(e){}
+})();
+  </script>
 </body>
 </html>
