@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TZ SPORTS - Live Forex</title>
+<script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.20.0.js"></script>
+<style>
+body{font-family:Arial;background:#0a0a0a;color:#fff;text-align:center;padding:15px}
+h1{color:#f5c518}
+button{padding:12px 20px;margin:5px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+.green{background:#22c55e;color:#fff}
+.red{background:#ef4444;color:#fff}
+.blue{background:#3b82f6;color:#fff}
+#videos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:15px}
+.video-box{width:320px;height:240px;background:#222;border-radius:10px;overflow:hidden}
+input,select{padding:10px;border-radius:8px;border:none;margin:5px;width:90%;max-width:350px}
+</style>
+</head>
+<body>
+
+<h1>TZ SPORTS 🔴 LIVE FOREX</h1>
+<p>Darasa la XAUUSD / Gold Live</p>
+
+<input id="appId" placeholder="Weka App ID yako hapa" />
+<br>
+<input id="token" placeholder="Weka Token yako hapa" />
+<br>
+<input id="channel" value="tz_sports_forex" />
+<br>
+<select id="role">
+  <option value="host">Mimi ni MWALIMU (Host)</option>
+  <option value="audience">Mimi ni MWANAFUNZI (Audience)</option>
+</select>
+<br><br>
+
+<button class="green" onclick="joinLive()">▶️ JOIN LIVE</button>
+<button class="blue" onclick="shareScreen()">🖥️ SHARE SCREEN - Chart</button>
+<button class="red" onclick="leaveLive()">⏹️ ONDOKA</button>
+
+<div id="videos"></div>
+<p id="status">Haujaingia bado...</p>
+
+<script>
+let client, localVideo, localScreen;
+async function joinLive(){
+  const appId = document.getElementById('appId').value.trim();
+  const token = document.getElementById('token').value.trim();
+  const channel = document.getElementById('channel').value.trim();
+  const role = document.getElementById('role').value;
+  if(!appId || !token){ alert('Weka App ID na Token kwanza!'); return; }
+  document.getElementById('status').innerText = 'Inaunganisha...';
+  client = AgoraRTC.createClient({mode:'live', codec:'vp8'});
+  await client.setClientRole(role === 'host' ? 'host' : 'audience');
+  await client.join(appId, channel, token, 1001);
+  client.on('user-published', async (user, mediaType)=>{
+    await client.subscribe(user, mediaType);
+    if(mediaType==='video'){
+      let div = document.getElementById('user-'+user.uid);
+      if(!div){ div=document.createElement('div'); div.id='user-'+user.uid; div.className='video-box'; document.getElementById('videos').appendChild(div); }
+      user.videoTrack.play(div);
+    }
+    if(mediaType==='audio'){ user.audioTrack.play(); }
+  });
+  if(role==='host'){
+    localVideo = await AgoraRTC.createCameraVideoTrack();
+    let div=document.createElement('div'); div.id='me'; div.className='video-box';
+    document.getElementById('videos').appendChild(div);
+    localVideo.play(div);
+    await client.publish(localVideo);
+  }
+  document.getElementById('status').innerText = '✅ Uko LIVE kwenye: ' + channel;
+}
+async function shareScreen(){
+  if(!client){ alert('Join Live kwanza!'); return; }
+  localScreen = await AgoraRTC.createScreenVideoTrack();
+  await client.unpublish(localVideo);
+  await client.publish(localScreen);
+  alert('Sasa wanafunzi wanaona screen yako ya TradingView / XAUUSD');
+}
+async function leaveLive(){
+  if(localVideo) localVideo.close();
+  if(localScreen) localScreen.close();
+  if(client) await client.leave();
+  document.getElementById('videos').innerHTML='';
+  document.getElementById('status').innerText='Umetoka kwenye Live';
+}
+</script>
+</body>
+</html>
