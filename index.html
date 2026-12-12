@@ -365,6 +365,37 @@ d.push({name:n,text:t,time:""});await fetch(COMMENT_URL,{method:"POST",headers:{
 document.getElementById("cText").value="";somaComment();alert("Imetumwa!");
 }
 somaComment();setInterval(somaComment,5000);
+import { collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+// 1. KUSOMA UJUMBE PAPO HAPO
+const q = query(collection(db, "chat"), orderBy("muda", "asc"));
+onSnapshot(q, (snapshot) => {
+  let box = document.getElementById("chatBox");
+  box.innerHTML = "";
+  snapshot.forEach((doc) => {
+    let data = doc.data();
+    box.innerHTML += `<p><b>${data.jina}:</b> ${data.ujumbe}</p>`;
+  });
+  box.scrollTop = box.scrollHeight; // Shuka chini kiotomatiki
+});
+
+// 2. KUTUMA UJUMBE
+async function tumaUjumbe(){
+  let ujumbe = document.getElementById("chatInput").value;
+  if(ujumbe.trim() === "") return;
+
+  if(!auth.currentUser){
+    alert("Tafadhali ingia kwanza ili uandike.");
+    return;
+  }
+
+  await addDoc(collection(db, "chat"), {
+    jina: auth.currentUser.email.split("@")[0], // Tumia jina la email
+    ujumbe: ujumbe,
+    muda: serverTimestamp()
+  });
+  document.getElementById("chatInput").value = "";
+}
 </script>
 </body>
 </html>
