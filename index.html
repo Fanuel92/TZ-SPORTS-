@@ -49,10 +49,8 @@ nav button{background:none;color:#fff;font-size:13px}
 </head>
 <body>
   <header><b>TZ SPORTS</b>
-  <div style="border:1px solid #ddd; border-radius:10px; padding:10px;">
-  <h3>💬 Chumba cha Mashabiki - TZ SPORTS</h3>
-  <div id="chatBox" style="height:300px; overflow-y:auto; background:#f9f9f9; padding:10px;">
-    <!-- Hii ndiyo chat, imefichwa mwanzoni -->
+  
+  <!-- Hii ndiyo chat, imefichwa mwanzoni -->
 <div id="chatContainer" style="display:none; position:fixed; bottom:70px; left:10px; right:10px; height:400px; background:white; border-radius:15px; z-index:100; padding:10px; box-shadow:0 0 20px black;">
 
   <div style="display:flex; justify-content:space-between;">
@@ -65,8 +63,6 @@ nav button{background:none;color:#fff;font-size:13px}
   <input id="chatInput" placeholder="Andika..." style="width:70%; padding:10px;">
   <button onclick="tumaUjumbe()" style="padding:10px; background:green; color:white; border:none;">Tuma</button>
 </div>
-  </div>
-  
   <input id="chatInput" placeholder="Andika ujumbe wako hapa..." style="width:75%; padding:10px;">
   <button onclick="tumaUjumbe()" style="padding:10px; background:green; color:white; border:none;">Tuma</button>
 </div>  <div><button onclick="showPage('notifPage')" style="position:relative">🔔 <span id="notifBadge" style="display:none;background:red;color:white;border-radius:50%;padding:2px 6px;font-size:11px;position:absolute;top:-5px;right:-5px">0</span></button> <button id="adminTopBtn" onclick="showPage('adminPage');loadAdmin()">🛡️ Admin</button> <button onclick="showPage('livePage')">🔴 Live</button> <button onclick="showPage('profilePage')">Profile</button></div></header>
